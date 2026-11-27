@@ -331,6 +331,10 @@ body.hasgo #bb{display:block}
 .plan .pdl{font-size:11.5px;color:var(--muted)}
 .plan .off{margin-top:4px}
 .shield{width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+html,body{height:auto;min-height:100%}
+.banner{position:sticky;top:0;z-index:40}
+.why{top:calc(var(--bh,0px) + 8px);border-radius:14px;width:calc(100% - 24px);max-width:436px}
+.sticky{top:calc(var(--bh,0px) + var(--whyh,0px))}
 </style>
 </head>
 <body>
@@ -518,7 +522,8 @@ function render(){
   const bb=document.getElementById('bb'),tg=document.getElementById('tgl'),wr=document.querySelector('.wrap');
   bb.innerHTML='';const g=document.getElementById('go');
   if(g){bb.appendChild(g);box.querySelectorAll('#skip,#nogoal,#reveal').forEach(x=>bb.appendChild(x));bb.appendChild(tg);wr.style.paddingBottom=(bb.offsetHeight+16)+'px'}else{wr.appendChild(tg);wr.style.paddingBottom=''}
-  const wy=box.querySelector('.why');document.documentElement.style.setProperty('--whyh',wy?wy.offsetHeight+'px':'0px');wr.style.paddingTop=wy?(wy.offsetHeight+8)+'px':'';
+  const bn=document.querySelector('.banner');document.documentElement.style.setProperty('--bh',(bn?bn.offsetHeight:0)+'px');
+  const wy=box.querySelector('.why');document.documentElement.style.setProperty('--whyh',wy?(wy.offsetHeight+16)+'px':'0px');wr.style.paddingTop=wy?(wy.offsetHeight+20)+'px':'';
   window.scrollTo(0,0);
 }
 
